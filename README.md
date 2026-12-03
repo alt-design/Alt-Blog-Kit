@@ -13,6 +13,8 @@ The kit's templates, styles, blueprints and content are copied into your site wh
 
 ## Installing
 
+With the [Statamic CLI](https://github.com/statamic/cli) (`composer global require statamic/cli`):
+
 ```bash
 statamic new my-blog alt-design/alt-blog-kit
 ```
@@ -22,6 +24,8 @@ Or, in an existing Statamic 6 site:
 ```bash
 php please starter-kit:install alt-design/alt-blog-kit
 ```
+
+Until the kit is listed on the Statamic Marketplace, the installer asks whether to install an unlisted starter kit. Answer yes.
 
 Then build the front end:
 
@@ -68,3 +72,7 @@ Fixes go into the latest release, for the Statamic versions it supports. When th
 ## Security
 
 Please report security issues privately, as [SECURITY.md](SECURITY.md) describes, rather than opening an issue.
+
+## Licence
+
+The kit is open source under the [MIT licence](LICENSE).

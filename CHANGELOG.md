@@ -6,6 +6,17 @@ The kit's templates, styles and blueprints are copied into a site once, so a new
 
 ## Unreleased
 
+## v1.0.1 (3 December 2026)
+
+### Added
+
+* The MIT licence, now that the kit repository is public.
+* Install instructions for the Statamic CLI in the README.
+
+### Template changes
+
+None.
+
 ## v1.0.0 (3 December 2026)
 
 ### Added

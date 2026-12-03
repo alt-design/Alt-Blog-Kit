@@ -1,5 +1,7 @@
 {
     "name": "alt-design/alt-blog-kit",
+    "description": "A designed, accessible blog for Statamic 6",
+    "license": "MIT",
     "extra": {
         "statamic": {
             "name": "Alt Blog Kit",
