@@ -1,0 +1,21 @@
+{{ if source == 'category' && category }}
+    {{ collection:posts :taxonomy:categories="category:slug" :limit="limit ?? 6" as="feed_posts" }}
+        {{ partial:components/post-feed }}
+    {{ /collection:posts }}
+{{ elseif source == 'tag' && tag }}
+    {{ collection:posts :taxonomy:tags="tag:slug" :limit="limit ?? 6" as="feed_posts" }}
+        {{ partial:components/post-feed }}
+    {{ /collection:posts }}
+{{ elseif source == 'featured' }}
+    {{ collection:posts featured:is="true" :limit="limit ?? 6" as="feed_posts" }}
+        {{ partial:components/post-feed }}
+    {{ /collection:posts }}
+{{ else }}
+    {{ collection:posts :limit="limit ?? 6" as="feed_posts" }}
+        {{ if no_results }}
+            {{ partial:components/no-posts }}
+        {{ else }}
+            {{ partial:components/post-feed }}
+        {{ /if }}
+    {{ /collection:posts }}
+{{ /if }}

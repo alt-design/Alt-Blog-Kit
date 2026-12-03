@@ -1,0 +1,10 @@
+<div class="note-grid my-12">
+    <div class="col-body grid gap-10 note:grid-cols-2 note:gap-(--spacing-gutter)">
+        <div class="body-copy {{ reverse_order_on_mobile ? 'order-2 note:order-1' : '' }}">
+            {{ partial:components/rich-text :blocks="left_wysiwyg" }}
+        </div>
+        <div class="body-copy {{ reverse_order_on_mobile ? 'order-1 note:order-2' : '' }}">
+            {{ partial:components/rich-text :blocks="right_wysiwyg" }}
+        </div>
+    </div>
+</div>

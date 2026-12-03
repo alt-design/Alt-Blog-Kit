@@ -1,0 +1,11 @@
+{{ if post }}
+    {{ post }}
+        {{ partial:components/post-lead }}
+    {{ /post }}
+{{ else }}
+    {{ collection:posts featured:is="true" limit="1" as="featured_posts" }}
+        {{ featured_posts }}
+            {{ partial:components/post-lead }}
+        {{ /featured_posts }}
+    {{ /collection:posts }}
+{{ /if }}

@@ -1,0 +1,18 @@
+<section class="note-grid" aria-labelledby="none-title">
+    <div class="col-wide border-t border-rule" aria-hidden="true"></div>
+    <p class="col-margin meta pt-8 text-ink-muted" role="status">0 results</p>
+    <div class="col-text pt-4 note:pt-8">
+        <h2 id="none-title" class="font-display text-heading">Nothing matched &ldquo;{{ get:q | sanitize }}&rdquo;</h2>
+        <ul class="mt-4 list-disc space-y-1 pl-6 text-ink-muted">
+            <li>Check the spelling, or try a shorter search.</li>
+            <li>Try a general word rather than a name or a number.</li>
+            {{ taxonomy:categories as="topics" }}
+                {{ unless no_results }}
+                    <li>Or browse by topic: {{ topics }}<a href="{{ url }}" class="text-accent-text underline">{{ title | sanitize }}</a>{{ unless last }}, {{ /unless }}{{ /topics }}.</li>
+                {{ /unless }}
+            {{ /taxonomy:categories }}
+        </ul>
+    </div>
+</section>
+
+{{ partial:components/latest-posts section_class="mt-16" }}

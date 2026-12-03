@@ -1,0 +1,23 @@
+{{#
+    A search box that sends its words to the search page.
+
+    input_id           the input's id, unique on the page
+    placeholder_text   the hint in the empty box, "Search posts" by default
+    in_dialog          true inside the search dialog, which focuses the box and needs words before sending
+    form_class         spacing and width for the form
+#}}
+<form action="/search" method="get" role="search" class="flex items-stretch border-b-2 border-ink {{ form_class }}">
+    <label for="{{ input_id }}" class="sr-only">Search posts</label>
+    <input
+        id="{{ input_id }}"
+        name="q"
+        type="search"
+        value="{{ get:q | sanitize }}"
+        {{ if in_dialog }}x-ref="input" autocomplete="off" required{{ /if }}
+        class="min-w-0 grow bg-transparent py-3 font-display text-heading placeholder:text-ink-muted focus-visible:outline-offset-0"
+        placeholder="{{ placeholder_text ?? 'Search posts' }}"
+    >
+    <button class="inline-flex min-h-11 cursor-pointer items-center gap-2 px-2 font-ui text-ui font-semibold">
+        {{ partial:components/icon icon="search" class="size-5" }}<span>Search</span>
+    </button>
+</form>

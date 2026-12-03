@@ -1,0 +1,110 @@
+{{ reading_minutes = content | read_time }}
+<article>
+    <header class="note-grid pt-10 note:pt-16">
+        <div class="col-body">
+            <h1 class="font-display text-title text-balance">{{ title | sanitize }}</h1>
+            {{ if standfirst }}
+                <p class="mt-6 max-w-[38rem] text-standfirst">{{ standfirst | sanitize }}</p>
+            {{ /if }}
+        </div>
+        <div class="col-margin meta mt-8 grid grid-cols-2 gap-x-6 gap-y-4 text-ink-muted note:row-start-1 note:mt-0 note:block note:space-y-4 note:pt-3">
+            {{ categories }}
+                <p><a href="{{ url }}" class="inline-flex min-h-6 items-center font-semibold text-accent-text hover:underline">{{ title | sanitize }}</a></p>
+            {{ /categories }}
+            {{ if authors }}
+                <div class="space-y-2">
+                    {{ authors }}
+                        <p><a href="{{ url }}" class="block text-ink hover:underline">{{ title | sanitize }}</a>{{ role | sanitize }}</p>
+                    {{ /authors }}
+                </div>
+            {{ /if }}
+            <p>
+                <time datetime="{{ date format="Y-m-d" }}" class="block text-ink">{{ date format="j F Y" }}</time>
+                {{ if blog_settings:show_reading_time }}{{ reading_minutes }} min read{{ /if }}
+            </p>
+        </div>
+    </header>
+
+    {{ if featured_image }}
+        <figure class="note-grid mt-10 note:mt-14">
+            <div class="col-body">
+                {{ partial:components/picture :image="featured_image" eager="true" sizes="(min-width: 56.25rem) 54rem, 100vw" }}
+            </div>
+            {{ if featured_image:credit }}
+                <figcaption class="col-margin meta mt-3 text-ink-muted note:row-start-1 note:mt-0 note:self-end">{{ featured_image:credit | sanitize }}</figcaption>
+            {{ /if }}
+        </figure>
+    {{ /if }}
+
+    <div class="note-grid mt-10 note:mt-14">
+        {{ if show_toc }}
+            {{ alt_blog:toc :content="content" as="headings" }}
+                {{ if headings }}
+                    <nav aria-label="On this page" class="relative z-10 col-margin row-start-1 hidden note:block">
+                        <div class="sticky top-8">
+                            <p class="meta mb-3 font-semibold">On this page</p>
+                            <ol class="meta space-y-2.5 border-l border-rule">
+                                {{ headings }}
+                                    <li><a href="#{{ id }}" data-toc-link class="-ml-px block border-l-2 border-transparent py-0.5 pl-3 text-ink-muted transition-colors hover:text-ink aria-[current=location]:border-accent-text aria-[current=location]:font-semibold aria-[current=location]:text-ink {{ level > 2 ? 'pl-6' : '' }}">{{ text | sanitize }}</a></li>
+                                {{ /headings }}
+                            </ol>
+                        </div>
+                    </nav>
+                    <details class="col-text mb-8 border-y border-rule py-4 note:hidden">
+                        <summary class="meta min-h-6 cursor-pointer font-semibold">On this page</summary>
+                        <ol class="meta mt-3 space-y-2">
+                            {{ headings }}
+                                <li><a href="#{{ id }}" class="inline-flex min-h-6 items-center hover:underline {{ level > 2 ? 'pl-4' : '' }}">{{ text | sanitize }}</a></li>
+                            {{ /headings }}
+                        </ol>
+                    </details>
+                {{ /if }}
+            {{ /alt_blog:toc }}
+        {{ /if }}
+
+        <div class="col-full row-start-1 grid grid-cols-subgrid gap-y-6 max-note:row-start-auto">
+            {{ content | heading_ids }}
+                {{ if type == 'text' }}
+                    <div class="col-text body-copy">{{ text }}</div>
+                {{ else }}
+                    {{ partial src="sets/{type}" }}
+                {{ /if }}
+            {{ /content }}
+        </div>
+    </div>
+
+    <footer class="note-grid mt-12">
+        {{ if tags }}
+            <p class="col-margin meta pt-1 text-ink-muted">Tagged</p>
+            <ul class="col-text flex flex-wrap gap-2 font-ui text-meta">
+                {{ tags }}
+                    <li><a href="{{ url }}" class="inline-flex min-h-6 items-center rounded-full border border-rule px-3 py-1 hover:border-ink">{{ title | sanitize }}</a></li>
+                {{ /tags }}
+            </ul>
+        {{ /if }}
+
+        {{ authors }}
+            <div class="col-text mt-12 flex gap-5 border-t border-rule pt-8">
+                {{ partial:components/author-photo }}
+                <div>
+                    <p class="font-ui text-ui font-semibold"><a href="{{ url }}" class="inline-flex min-h-6 items-center hover:underline">{{ title | sanitize }}</a></p>
+                    {{ if role }}<p class="meta text-ink-muted">{{ role | sanitize }}</p>{{ /if }}
+                    {{ if bio }}<div class="mt-3 text-ink-muted [&_a]:text-accent-text [&_a]:underline [&_p+p]:mt-3">{{ bio }}</div>{{ /if }}
+                </div>
+            </div>
+        {{ /authors }}
+    </footer>
+</article>
+
+{{ alt_blog:related as="related" }}
+    {{ if related }}
+        <section aria-labelledby="related-title" class="mt-(--spacing-section)">
+            {{ partial:components/section-label label_id="related-title" label_text="Read next" }}
+            {{ related }}
+                {{ partial:components/post-row }}
+            {{ /related }}
+        </section>
+    {{ /if }}
+{{ /alt_blog:related }}
+
+{{ partial:components/newsletter }}

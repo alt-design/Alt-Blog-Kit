@@ -1,0 +1,36 @@
+{{ field_id = selected_form + '-' + handle }}
+{{ is_required = validate | in_array('required') }}
+<div>
+    <label for="{{ field_id }}" class="block font-semibold">
+        {{ display | sanitize }}{{ unless is_required }} <span class="font-normal text-ink-muted">(optional)</span>{{ /unless }}
+    </label>
+    {{ if instructions && instructions != 'Optional.' }}
+        <p id="{{ field_id }}-hint" class="meta mt-1 text-ink-muted">{{ instructions | sanitize }}</p>
+    {{ /if }}
+    {{ if error }}
+        <p id="{{ field_id }}-error" class="meta mt-1 font-semibold"><span class="sr-only">Error: </span>{{ error | sanitize }}</p>
+    {{ /if }}
+    {{ if type == 'textarea' }}
+        <textarea
+            id="{{ field_id }}"
+            name="{{ handle }}"
+            rows="6"
+            {{ if is_required }}required aria-required="true"{{ /if }}
+            {{ if error }}aria-invalid="true"{{ /if }}
+            aria-describedby="{{ if instructions && instructions != 'Optional.' }}{{ field_id }}-hint {{ /if }}{{ if error }}{{ field_id }}-error{{ /if }}"
+            class="mt-2 block w-full rounded-(--radius-control) border-2 bg-paper px-3 py-2 {{ error ? 'border-ink' : 'border-ink-muted' }}"
+        >{{ old | sanitize }}</textarea>
+    {{ else }}
+        <input
+            id="{{ field_id }}"
+            name="{{ handle }}"
+            type="{{ input_type ?? 'text' }}"
+            value="{{ old | sanitize }}"
+            {{ if autocomplete }}autocomplete="{{ autocomplete }}"{{ /if }}
+            {{ if is_required }}required aria-required="true"{{ /if }}
+            {{ if error }}aria-invalid="true"{{ /if }}
+            aria-describedby="{{ if instructions && instructions != 'Optional.' }}{{ field_id }}-hint {{ /if }}{{ if error }}{{ field_id }}-error{{ /if }}"
+            class="mt-2 block min-h-11 w-full rounded-(--radius-control) border-2 bg-paper px-3 py-2 {{ error ? 'border-ink' : 'border-ink-muted' }}"
+        >
+    {{ /if }}
+</div>

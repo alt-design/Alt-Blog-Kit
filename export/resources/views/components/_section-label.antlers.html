@@ -1,0 +1,9 @@
+{{#
+    The small uppercase label in the margin above a list of posts.
+
+    label_text   the words
+    label_id     an id, for the section it labels
+#}}
+<div class="note-grid">
+    <h2 {{ if label_id }}id="{{ label_id }}"{{ /if }} class="col-margin meta mb-2 font-semibold tracking-wide text-ink-muted uppercase">{{ label_text | sanitize }}</h2>
+</div>

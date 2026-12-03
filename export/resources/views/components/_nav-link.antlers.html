@@ -1,0 +1,7 @@
+<li>
+    <a
+        href="{{ url }}"
+        {{ if is_current || is_parent }}aria-current="{{ is_current ? 'page' : 'true' }}"{{ /if }}
+        class="inline-flex min-h-6 items-center decoration-2 hover:underline aria-[current]:underline aria-[current]:decoration-accent-text"
+    >{{ title | sanitize }}</a>
+</li>

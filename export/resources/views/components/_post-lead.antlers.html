@@ -1,0 +1,29 @@
+{{#
+    One post shown large, as the lead story, with its day as an oversized numeral.
+
+    heading_size   the headline's text size, text-display by default
+    eyebrow        the small label above the headline, "Featured" by default
+#}}
+<article class="note-grid group relative pt-10 pb-12 note:pt-16 note:pb-16">
+    <div class="col-margin flex items-end gap-4 note:block">
+        <p class="font-display text-numeral text-accent-text" aria-hidden="true">{{ date format="d" }}</p>
+        <div class="meta pb-2 text-ink-muted note:mt-4 note:pb-0">
+            {{ partial:components/post-meta }}
+        </div>
+    </div>
+    <div class="col-body mt-6 note:mt-0">
+        <p class="meta mb-4 font-semibold tracking-wide text-ink-muted uppercase">{{ eyebrow ?? 'Featured' }}</p>
+        <h2 class="font-display {{ heading_size ?? 'text-display' }} text-balance">
+            <a href="{{ url }}" class="decoration-accent-text decoration-[0.05em] group-hover:underline after:absolute after:inset-0">{{ title | sanitize }}</a>
+        </h2>
+        {{ if standfirst }}
+            <p class="mt-6 max-w-[38rem] text-standfirst">{{ standfirst | sanitize }}</p>
+        {{ /if }}
+        <p class="meta mt-5 text-ink-muted">{{ partial:components/byline }}</p>
+    </div>
+    {{ if featured_image }}
+        <div class="col-body mt-10">
+            {{ partial:components/picture :image="featured_image" is_decorative="true" eager="true" sizes="(min-width: 56.25rem) 54rem, 100vw" }}
+        </div>
+    {{ /if }}
+</article>

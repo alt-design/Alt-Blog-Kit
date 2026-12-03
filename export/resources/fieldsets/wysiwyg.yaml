@@ -1,0 +1,40 @@
+title: Text
+fields:
+  -
+    handle: wysiwyg
+    field:
+      type: bard
+      display: Text
+      buttons:
+        - h2
+        - h3
+        - h4
+        - bold
+        - italic
+        - anchor
+        - unorderedlist
+        - orderedlist
+        - quote
+        - table
+      link_collections:
+        - pages
+        - posts
+      remove_empty_nodes: trim
+      sets:
+        main:
+          display: 'Add to the text'
+          sets:
+            button:
+              display: Button
+              instructions: 'A link that stands out.'
+              icon: cursor-click
+              fields:
+                -
+                  import: button
+            media:
+              display: 'Image or video'
+              instructions: 'A picture or a video in the text.'
+              icon: media-image-picture-gallery
+              fields:
+                -
+                  import: media

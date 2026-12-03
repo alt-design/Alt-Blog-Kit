@@ -1,0 +1,21 @@
+{{ collection:posts paginate="{blog_settings:posts_per_page ?? 12}" as="posts" }}
+    <header class="note-grid pt-10 pb-8 note:pt-16">
+        <p class="col-margin meta text-ink-muted note:pt-4">{{ paginate:total_items }} {{ paginate:total_items == 1 ? 'post' : 'posts' }}</p>
+        <div class="col-body">
+            <h1 class="font-display text-display">{{ title | sanitize }}</h1>
+            {{ partial:components/topic-filter }}
+        </div>
+    </header>
+
+    {{ if no_results }}
+        {{ partial:components/no-posts }}
+    {{ else }}
+        {{ if paginate:current_page == 1 }}
+            {{ posts limit="1" }}
+                {{ partial:components/post-lead heading_size="text-title" eyebrow="Latest" }}
+            {{ /posts }}
+        {{ /if }}
+        {{ partial:components/post-list :list_label="paginate:current_page == 1 ? 'More posts' : 'Older posts'" :skip_first="paginate:current_page == 1" with_images="true" }}
+    {{ /if }}
+{{ /collection:posts }}
+{{ partial:components/newsletter }}

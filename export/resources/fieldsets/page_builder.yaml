@@ -1,0 +1,202 @@
+title: 'Page builder'
+fields:
+  -
+    handle: page_builder
+    field:
+      type: replicator
+      display: 'Build the page'
+      instructions: 'Add sections and drag them into order. Each one runs the full width of the page.'
+      button_label: 'Add a section'
+      sets:
+        sections:
+          display: Sections
+          sets:
+            header:
+              display: 'Page header'
+              instructions: 'A large heading at the top of the page, with an optional image or video under it.'
+              icon: layout-header
+              fields:
+                -
+                  import: heading
+                  prefix: header_
+                -
+                  handle: subtitle
+                  field:
+                    type: text
+                    display: 'Line under the heading'
+                -
+                  import: media
+                  prefix: header_
+                -
+                  handle: height
+                  field:
+                    type: button_group
+                    display: Height
+                    default: half
+                    replicator_preview: false
+                    options:
+                      -
+                        key: half
+                        value: Standard
+                      -
+                        key: full
+                        value: 'Full screen'
+                -
+                  import: button
+                  prefix: header_
+            post_feed:
+              display: 'List of posts'
+              instructions: 'The latest posts, or posts from one category or tag, or the featured posts.'
+              icon: layout-list
+              fields:
+                -
+                  import: heading
+                  prefix: feed_
+                -
+                  handle: source
+                  field:
+                    type: button_group
+                    display: 'Which posts'
+                    default: latest
+                    options:
+                      -
+                        key: latest
+                        value: Latest
+                      -
+                        key: category
+                        value: 'From a category'
+                      -
+                        key: tag
+                        value: 'With a tag'
+                      -
+                        key: featured
+                        value: Featured
+                -
+                  handle: category
+                  field:
+                    type: terms
+                    display: Category
+                    taxonomies:
+                      - categories
+                    max_items: 1
+                    mode: select
+                    create: false
+                    validate:
+                      - 'required_if:{this}.source,category'
+                    if:
+                      source: 'equals category'
+                -
+                  handle: tag
+                  field:
+                    type: terms
+                    display: Tag
+                    taxonomies:
+                      - tags
+                    max_items: 1
+                    mode: typeahead
+                    create: false
+                    validate:
+                      - 'required_if:{this}.source,tag'
+                    if:
+                      source: 'equals tag'
+                -
+                  handle: limit
+                  field:
+                    type: integer
+                    display: 'How many'
+                    default: 6
+                    min: 1
+                    max: 12
+                    replicator_preview: false
+                -
+                  import: button
+                  prefix: feed_
+            featured_post:
+              display: 'Featured post'
+              instructions: 'One post shown large, as the lead story.'
+              icon: media-news-paper
+              fields:
+                -
+                  handle: post
+                  field:
+                    type: entries
+                    display: Post
+                    collections:
+                      - posts
+                    max_items: 1
+                    mode: typeahead
+                    create: false
+                    instructions: 'Leave empty to show the latest post marked "Feature this post".'
+            wysiwyg:
+              display: Text
+              instructions: 'Headings, paragraphs, lists and links.'
+              icon: text-formatting-paragraph
+              fields:
+                -
+                  import: wysiwyg
+            media:
+              display: 'Image or video'
+              instructions: 'A picture or a video on its own.'
+              icon: media-image-picture-gallery
+              fields:
+                -
+                  import: media
+            two_column:
+              display: 'Two columns'
+              instructions: 'Text side by side. On phones the columns stack.'
+              icon: layout-two-columns
+              fields:
+                -
+                  import: wysiwyg
+                  prefix: left_
+                -
+                  import: wysiwyg
+                  prefix: right_
+                -
+                  handle: reverse_order_on_mobile
+                  field:
+                    type: toggle
+                    display: 'Put the right column first on phones'
+                    replicator_preview: false
+            newsletter:
+              display: 'Newsletter sign-up'
+              instructions: 'The sign-up form from Newsletter settings.'
+              icon: mail-send-email-attachment-document
+              fields:
+                -
+                  handle: heading
+                  field:
+                    type: text
+                    display: Heading
+                    instructions: 'Leave empty to use the one from Newsletter settings.'
+                -
+                  handle: text
+                  field:
+                    type: textarea
+                    display: 'A line about it'
+                    instructions: 'Leave empty to use the one from Newsletter settings.'
+            form_row:
+              display: 'Contact form'
+              instructions: 'The contact form, with a heading and a thank you message.'
+              icon: forms
+              fields:
+                -
+                  import: heading
+                  prefix: form_
+                -
+                  handle: form
+                  field:
+                    type: form
+                    display: Form
+                    max_items: 1
+                    validate:
+                      - required
+                -
+                  handle: success_message
+                  field:
+                    type: group
+                    display: 'Thank you message'
+                    instructions: 'Shown once the form is sent.'
+                    fields:
+                      -
+                        import: wysiwyg

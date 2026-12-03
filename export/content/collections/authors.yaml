@@ -1,0 +1,7 @@
+title: Authors
+icon: users
+route: 'authors/{slug}'
+layout: layout
+template: authors/show
+sort_by: title
+sort_dir: asc

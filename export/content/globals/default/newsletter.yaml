@@ -1,0 +1,5 @@
+enabled: false
+email_field_name: email
+heading: 'Get new posts by email'
+text: 'One email when something new is published. Unsubscribe at any time.'
+consent: 'We only use your email address to send you new posts.'

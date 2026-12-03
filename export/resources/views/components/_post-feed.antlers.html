@@ -1,0 +1,27 @@
+{{#
+    The rows of a post feed set, with its heading and button. Shows nothing when no post matches.
+
+    feed_posts   the posts to list
+#}}
+{{ unless no_results }}
+    <section class="my-12">
+        {{ if feed_text }}
+            {{ partial:components/set-heading :heading_text="feed_text" :heading_size="feed_size" :heading_align="feed_text_align" }}
+        {{ else }}
+            {{ partial:components/section-label label_text="Latest" }}
+        {{ /if }}
+        {{ feed_posts }}
+            {{ partial:components/post-row :with_image="count == 4" }}
+        {{ /feed_posts }}
+        <div class="note-grid">
+            <div class="col-wide border-t border-rule" aria-hidden="true"></div>
+            <p class="col-text pt-6 font-ui text-ui">
+                {{ if feed_button:text }}
+                    {{ partial:components/button-link :btn="feed_button" }}
+                {{ else }}
+                    <a href="{{ blog_url }}" class="inline-flex min-h-11 items-center gap-2 font-semibold hover:underline">All posts{{ partial:components/icon icon="arrow" class="size-4" }}</a>
+                {{ /if }}
+            </p>
+        </div>
+    </section>
+{{ /unless }}

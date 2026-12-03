@@ -1,0 +1,45 @@
+nav:
+  reorder:
+    - blog
+    - site
+  sections:
+    blog:
+      action: '@create'
+      display: Blog
+      items:
+        'content::collections::posts': '@move'
+        'content::collections::authors': '@move'
+        'content::taxonomies::categories': '@move'
+        'content::taxonomies::tags': '@move'
+    site:
+      action: '@create'
+      display: Site
+      items:
+        'content::collections::pages': '@move'
+        'content::navigation': '@move'
+        'content::assets':
+          action: '@move'
+          display: 'Images and files'
+        'content::globals':
+          action: '@move'
+          display: 'Site settings'
+        'tools::forms':
+          action: '@move'
+          display: 'Form enquiries'
+    content:
+      items:
+        'content::collections': '@hide'
+        'content::taxonomies': '@hide'
+    alt_tools:
+      display: 'Site tools'
+      items:
+        'alt_tools::seo':
+          action: '@modify'
+          display: 'Search engines'
+          children:
+            'alt_tools::seo::alt_seo':
+              action: '@modify'
+              display: 'Search settings'
+            'alt_tools::seo::alt_sitemap':
+              action: '@modify'
+              display: Sitemap

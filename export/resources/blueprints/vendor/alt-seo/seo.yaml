@@ -1,0 +1,70 @@
+tabs:
+  alt_seo:
+    display: 'Search and sharing'
+    sections:
+      -
+        display: 'Search results'
+        instructions: 'Everything here is optional. Leave a field empty and the site uses the title, standfirst or description, and featured image.'
+        fields:
+          -
+            handle: alt_seo_meta_title
+            field:
+              type: text
+              display: 'Title in search results'
+              character_limit: 60
+              instructions: 'Leave empty to use the title.'
+              localizable: true
+          -
+            handle: alt_seo_meta_description
+            field:
+              type: textarea
+              display: 'Description in search results'
+              character_limit: 160
+              instructions: 'Leave empty to use the standfirst or description.'
+              localizable: true
+          -
+            handle: alt_seo_noindex
+            field:
+              type: toggle
+              display: 'Keep this out of search results'
+              instructions: 'Search engines will not list it. Readers can still visit it.'
+              localizable: true
+          -
+            handle: alt_seo_canonical_url
+            field:
+              type: text
+              input_type: url
+              display: 'Where this was first published'
+              instructions: 'Only if this first appeared on another website. Paste that address so search engines credit the original.'
+              localizable: true
+      -
+        display: 'When it is shared'
+        instructions: 'How it looks when someone shares the link on social media or in a message.'
+        fields:
+          -
+            handle: alt_seo_social_title
+            field:
+              type: text
+              display: 'Title when shared'
+              character_limit: 70
+              instructions: 'Leave empty to use the title.'
+              localizable: true
+          -
+            handle: alt_seo_social_description
+            field:
+              type: textarea
+              display: 'Description when shared'
+              character_limit: 160
+              instructions: 'Leave empty to use the standfirst or description.'
+              localizable: true
+          -
+            handle: alt_seo_social_image
+            field:
+              type: assets
+              display: 'Image when shared'
+              container: assets
+              max_files: 1
+              mode: grid
+              always_save: false
+              instructions: 'Leave empty to use the featured image, or the default from Brand settings.'
+              localizable: true

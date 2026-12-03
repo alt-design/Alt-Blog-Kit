@@ -1,0 +1,51 @@
+title: Page
+tabs:
+  main:
+    display: Page
+    sections:
+      -
+        fields:
+          -
+            handle: title
+            field:
+              type: text
+              display: Title
+              instructions: 'The name of the page, used in menus and the browser tab.'
+              required: true
+              validate:
+                - required
+          -
+            import: page_builder
+  sidebar:
+    display: Sidebar
+    sections:
+      -
+        fields:
+          -
+            handle: slug
+            field:
+              type: slug
+              display: 'Web address'
+              instructions: 'Change it before publishing, not after, or old links stop working.'
+              localizable: true
+              validate: 'max:200'
+          -
+            handle: parent
+            field:
+              type: entries
+              display: 'Sits under'
+              instructions: 'Optional. The page this one belongs to, which sets its web address.'
+              collections:
+                - pages
+              max_items: 1
+              create: false
+              listable: false
+              localizable: true
+          -
+            handle: template
+            field:
+              type: template
+              display: Template
+              instructions: 'Leave this alone unless your developer asks you to change it.'
+              hide_partials: true
+              localizable: true

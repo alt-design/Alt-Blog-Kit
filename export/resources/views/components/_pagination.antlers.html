@@ -1,0 +1,29 @@
+{{ if paginate:total_pages > 1 }}
+    <nav aria-label="Pagination" class="note-grid">
+        <div class="col-wide border-t border-rule" aria-hidden="true"></div>
+        <p class="col-margin meta pt-6 text-ink-muted">Page {{ paginate:current_page }} of {{ paginate:total_pages }}</p>
+        <div class="col-text flex flex-wrap items-center justify-between gap-4 pt-4 font-ui text-ui note:pt-6">
+            {{ if paginate:prev_page }}
+                <a href="{{ paginate:prev_page }}" rel="prev" class="inline-flex min-h-11 items-center gap-2 font-semibold hover:underline">{{ partial:components/icon icon="arrow-left" class="size-4" }}Newer<span class="sr-only"> posts</span></a>
+            {{ else }}
+                <span class="inline-flex min-h-11 items-center gap-2 text-ink-muted">{{ partial:components/icon icon="arrow-left" class="size-4" }}Newer</span>
+            {{ /if }}
+            <ol class="flex flex-wrap gap-1">
+                {{ paginate:links:segments:first }}{{ partial:components/pagination-link }}{{ /paginate:links:segments:first }}
+                {{ if paginate:links:segments:slider }}
+                    <li aria-hidden="true" class="grid size-10 place-items-center text-ink-muted">&hellip;</li>
+                    {{ paginate:links:segments:slider }}{{ partial:components/pagination-link }}{{ /paginate:links:segments:slider }}
+                {{ /if }}
+                {{ if paginate:links:segments:last }}
+                    <li aria-hidden="true" class="grid size-10 place-items-center text-ink-muted">&hellip;</li>
+                    {{ paginate:links:segments:last }}{{ partial:components/pagination-link }}{{ /paginate:links:segments:last }}
+                {{ /if }}
+            </ol>
+            {{ if paginate:next_page }}
+                <a href="{{ paginate:next_page }}" rel="next" class="inline-flex min-h-11 items-center gap-2 font-semibold hover:underline">Older<span class="sr-only"> posts</span>{{ partial:components/icon icon="arrow" class="size-4" }}</a>
+            {{ else }}
+                <span class="inline-flex min-h-11 items-center gap-2 text-ink-muted">Older{{ partial:components/icon icon="arrow" class="size-4" }}</span>
+            {{ /if }}
+        </div>
+    </nav>
+{{ /if }}

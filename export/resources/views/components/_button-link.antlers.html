@@ -1,0 +1,16 @@
+{{#
+    A button from the button fieldset.
+
+    btn   the button group: text, link, style and open_in_a_new_tab
+#}}
+{{ if btn:text && btn:link }}
+    <a
+        href="{{ btn:link | sanitize }}"
+        {{ if btn:open_in_a_new_tab }}target="_blank" rel="noopener"{{ /if }}
+        class="inline-flex min-h-11 items-center gap-2 rounded-(--radius-control) px-6 py-3 font-ui text-ui font-semibold hover:underline {{ btn:style == 'secondary' ? 'border-2 border-ink text-ink' : 'bg-accent text-on-accent' }}"
+    >
+        {{ btn:text | sanitize }}
+        {{ if btn:open_in_a_new_tab }}<span class="sr-only">(opens in a new tab)</span>{{ /if }}
+        {{ partial:components/icon icon="arrow" class="size-4" }}
+    </a>
+{{ /if }}

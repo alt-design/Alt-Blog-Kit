@@ -1,0 +1,4 @@
+{{ if (page_builder | first):type != 'header' }}
+    <h1 class="sr-only">{{ site:name | sanitize }}</h1>
+{{ /if }}
+{{ partial:components/page-builder }}

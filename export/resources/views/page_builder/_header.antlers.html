@@ -1,0 +1,28 @@
+<section class="note-grid pt-10 pb-12 note:pt-16 {{ height == 'full' ? 'note:min-h-[70vh] note:content-center' : '' }}">
+    <div class="col-body {{ header_text_align == 'center' ? 'text-center' : '' }}">
+        {{ if is_first_set }}
+            <h1 class="font-display text-balance {{ if header_size == 'sm' }}text-title{{ else }}text-display{{ /if }}">{{ (header_text ?? title) | sanitize }}</h1>
+        {{ else }}
+            <h2 class="font-display text-balance {{ if header_size == 'lg' }}text-display{{ else }}text-title{{ /if }}">{{ header_text | sanitize }}</h2>
+        {{ /if }}
+        {{ if subtitle }}
+            <p class="mt-6 max-w-[38rem] text-standfirst {{ header_text_align == 'center' ? 'mx-auto' : '' }}">{{ subtitle | sanitize }}</p>
+        {{ /if }}
+        {{ if header_button:text }}
+            <p class="mt-8">{{ partial:components/button-link :btn="header_button" }}</p>
+        {{ /if }}
+    </div>
+    {{ if header_media_type && header_media_type != 'none' }}
+        <div class="{{ header_fill_container ? 'col-full' : 'col-body' }} mt-10">
+            {{ partial:components/media
+                :media_kind="header_media_type"
+                :media_image="header_image"
+                :media_video="header_video_upload"
+                :media_autoplay="header_autoplay"
+                :media_embed="header_youtube_embed"
+                :media_sizes="header_fill_container ? '100vw' : '(min-width: 56.25rem) 54rem, 100vw'"
+                :media_eager="is_first_set"
+            }}
+        </div>
+    {{ /if }}
+</section>

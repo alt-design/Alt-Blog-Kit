@@ -1,0 +1,266 @@
+/*
+ * Every visual decision in the kit lives in this file. Re-theme the site by
+ * changing the values below: templates only ever use these tokens.
+ *
+ * Colours are set for light mode in @theme and redefined for dark mode below.
+ * The mode comes from data-theme on <html> (set before paint by the theme
+ * script). With JavaScript off, the media query block follows the visitor's
+ * system setting, so dark values appear twice and must be changed together.
+ *
+ * Colour themes: data-palette on <html> swaps the accent for one of the
+ * ready-made themes below (teal, berry, rust, ochre) by setting the
+ * --palette-* values the accent tokens read. Without it, or with
+ * "ultramarine", the fallbacks apply. Every theme passes the contrast rules
+ * below in both modes. Site owners pick the theme in the control panel
+ * (Site settings, Brand, Colour theme), which previews it with colours read
+ * from this file (app/Support/ColourThemes.php), so keep the selectors and
+ * declarations in the shape they are now. A new theme also needs an option
+ * and a preview field in resources/blueprints/globals/brand.yaml.
+ *
+ * Own brand colours: replace each var(--palette-...) below with a plain
+ * colour, in @theme and in both dark blocks. The accent then ignores the
+ * control panel setting, and the control panel stops showing previews.
+ * Changing only the fallback inside var() is not enough, because a chosen
+ * theme still overrides it.
+ *
+ * Contrast each pair must keep, in both modes (WCAG 2.2 AA):
+ *   ink, ink-muted and accent-text on paper and surface   4.5:1
+ *   on-accent on accent                                    4.5:1
+ *   accent on paper                                        no minimum, because an
+ *     accent fill always carries on-accent text. Never use accent alone for
+ *     text, icons or focus rings: those use accent-text.
+ */
+
+@import "@fontsource-variable/fraunces/full.css";
+@import "@fontsource-variable/fraunces/full-italic.css";
+@import "@fontsource-variable/literata/opsz.css";
+@import "@fontsource-variable/literata/opsz-italic.css";
+@import "@fontsource-variable/instrument-sans/wght.css";
+
+@custom-variant dark {
+    &:where([data-theme="dark"], [data-theme="dark"] *) {
+        @slot;
+    }
+
+    @media (prefers-color-scheme: dark) {
+        &:where(:root:not([data-theme]), :root:not([data-theme]) *) {
+            @slot;
+        }
+    }
+}
+
+@theme {
+    --color-paper: #f6f5f1;
+    --color-surface: #ecebe3;
+    --color-ink: #15141b;
+    --color-ink-muted: #56535f;
+    --color-rule: #cfcbc0;
+    --color-accent: var(--palette-accent, #2a1bd6);
+    --color-accent-text: var(--palette-accent-text, #2a1bd6);
+    --color-on-accent: var(--palette-on-accent, #ffffff);
+
+    --font-display: "Fraunces Variable", "Iowan Old Style", Georgia, serif;
+    --font-text: "Literata Variable", "Iowan Old Style", Georgia, serif;
+    --font-ui: "Instrument Sans Variable", system-ui, sans-serif;
+
+    --display-weight: 600;
+    --display-soft: 100;
+    --display-wonk: 1;
+    --display-tracking: -0.035em;
+
+    --text-meta: 0.875rem;
+    --text-meta--line-height: 1.45;
+    --text-ui: 1rem;
+    --text-ui--line-height: 1.5;
+    --text-body: clamp(1.125rem, 1.05rem + 0.35vw, 1.25rem);
+    --text-body--line-height: 1.6;
+    --text-standfirst: clamp(1.3rem, 1.15rem + 0.6vw, 1.625rem);
+    --text-standfirst--line-height: 1.4;
+    --text-heading: clamp(1.5rem, 1.3rem + 0.9vw, 2rem);
+    --text-heading--line-height: 1.15;
+    --text-row: clamp(1.625rem, 1.3rem + 1.4vw, 2.5rem);
+    --text-row--line-height: 1.05;
+    --text-title: clamp(2.5rem, 1.6rem + 4vw, 5rem);
+    --text-title--line-height: 0.98;
+    --text-display: clamp(3rem, 1.5rem + 6.5vw, 7.5rem);
+    --text-display--line-height: 0.92;
+    --text-numeral: clamp(5.5rem, 3rem + 7vw, 9.5rem);
+    --text-numeral--line-height: 0.8;
+
+    --spacing-page: clamp(1rem, 0.5rem + 2.5vw, 3rem);
+    --spacing-gutter: clamp(1.5rem, 1rem + 2vw, 3.5rem);
+    --spacing-section: clamp(3.5rem, 2rem + 6vw, 8rem);
+    --width-margin: 11rem;
+    --width-measure: 40rem;
+    --width-overhang: 14rem;
+
+    --breakpoint-note: 56.25rem;
+
+    --radius-control: 0.25rem;
+    --radius-image: 0;
+
+    --aspect-image: 3 / 2;
+    --aspect-social: 1200 / 630;
+    --image-filter: none;
+    --image-blend: normal;
+
+    --default-transition-duration: 180ms;
+}
+
+@layer base {
+    :root {
+        color-scheme: light;
+    }
+
+    [data-theme="dark"] {
+        color-scheme: dark;
+        --color-paper: #171512;
+        --color-surface: #221f1b;
+        --color-ink: #eeeae2;
+        --color-ink-muted: #a8a196;
+        --color-rule: #3e3933;
+        --color-accent: var(--palette-accent-dark, #3b30d9);
+        --color-accent-text: var(--palette-accent-text-dark, #a5a2ff);
+    }
+
+    @media (prefers-color-scheme: dark) {
+        :root:not([data-theme]) {
+            color-scheme: dark;
+            --color-paper: #171512;
+            --color-surface: #221f1b;
+            --color-ink: #eeeae2;
+            --color-ink-muted: #a8a196;
+            --color-rule: #3e3933;
+            --color-accent: var(--palette-accent-dark, #3b30d9);
+            --color-accent-text: var(--palette-accent-text-dark, #a5a2ff);
+        }
+    }
+
+    [data-palette="teal"] {
+        --palette-accent: #0b6b69;
+        --palette-accent-text: #0b6b69;
+        --palette-on-accent: #ffffff;
+        --palette-accent-dark: #0e7471;
+        --palette-accent-text-dark: #5fd0c8;
+    }
+
+    [data-palette="berry"] {
+        --palette-accent: #b0175e;
+        --palette-accent-text: #b0175e;
+        --palette-on-accent: #ffffff;
+        --palette-accent-dark: #b8236a;
+        --palette-accent-text-dark: #ff8fbf;
+    }
+
+    [data-palette="rust"] {
+        --palette-accent: #b4401c;
+        --palette-accent-text: #a63a18;
+        --palette-on-accent: #ffffff;
+        --palette-accent-dark: #b84a26;
+        --palette-accent-text-dark: #ff9a72;
+    }
+
+    [data-palette="ochre"] {
+        --palette-accent: #e0a526;
+        --palette-accent-text: #8a5a00;
+        --palette-on-accent: #1d1400;
+        --palette-accent-dark: #c8952a;
+        --palette-accent-text-dark: #f0c15a;
+    }
+
+    html {
+        background-color: var(--color-paper);
+        color: var(--color-ink);
+        font-family: var(--font-text);
+        text-underline-offset: 0.18em;
+        text-decoration-thickness: 0.06em;
+    }
+
+    :focus-visible {
+        outline: 3px solid var(--color-accent-text);
+        outline-offset: 3px;
+    }
+
+    ::selection {
+        background-color: var(--color-accent);
+        color: var(--color-on-accent);
+    }
+}
+
+@utility font-display {
+    font-family: var(--font-display);
+    font-weight: var(--display-weight);
+    letter-spacing: var(--display-tracking);
+    font-optical-sizing: auto;
+    font-variation-settings: "SOFT" var(--display-soft), "WONK" var(--display-wonk);
+}
+
+@utility note-grid {
+    display: grid;
+    grid-template-columns:
+        [full-start] var(--spacing-page)
+        [margin-start text-start wide-start] minmax(0, 1fr)
+        [margin-end text-end wide-end] var(--spacing-page)
+        [full-end];
+
+    @media (width >= theme(--breakpoint-note)) {
+        grid-template-columns:
+            [full-start] minmax(var(--spacing-page), 1fr)
+            [margin-start wide-start] var(--width-margin)
+            [margin-end] var(--spacing-gutter)
+            [text-start] minmax(0, var(--width-measure))
+            [text-end] minmax(0, var(--width-overhang))
+            [wide-end] minmax(var(--spacing-page), 1fr)
+            [full-end];
+    }
+}
+
+@utility col-margin {
+    grid-column: margin;
+}
+
+@utility col-text {
+    grid-column: text;
+}
+
+@utility col-wide {
+    grid-column: wide;
+}
+
+@utility col-body {
+    grid-column: text-start / wide-end;
+}
+
+@utility col-full {
+    grid-column: full;
+}
+
+@utility image-treatment {
+    background-color: var(--color-accent);
+    border-radius: var(--radius-image);
+    overflow: hidden;
+
+    & > img,
+    & > svg {
+        filter: var(--image-filter);
+        mix-blend-mode: var(--image-blend);
+    }
+}
+
+@utility meta {
+    font-family: var(--font-ui);
+    font-size: var(--text-meta);
+    line-height: var(--text-meta--line-height);
+    font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}

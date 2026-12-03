@@ -1,0 +1,14 @@
+{{#
+    The heading at the top of a page builder section.
+
+    heading_text    the words
+    heading_size    sm, md or lg
+    heading_align   left or center
+#}}
+{{ if heading_text }}
+    <div class="note-grid mb-8">
+        <h2
+            class="col-body font-display text-balance {{ if heading_size == 'lg' }}text-display{{ elseif heading_size == 'sm' }}text-heading{{ else }}text-title{{ /if }} {{ heading_align == 'center' ? 'text-center' : '' }}"
+        >{{ heading_text | sanitize }}</h2>
+    </div>
+{{ /if }}

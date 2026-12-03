@@ -1,0 +1,45 @@
+title: Button
+fields:
+  -
+    handle: button
+    field:
+      type: group
+      display: Button
+      instructions: 'Optional. Leave the text empty and no button shows.'
+      fields:
+        -
+          handle: text
+          field:
+            type: text
+            display: 'Button text'
+            instructions: 'Say where it goes, like "Read our latest posts". Avoid "Click here".'
+            width: 50
+        -
+          handle: link
+          field:
+            type: link
+            display: 'Where it goes'
+            width: 50
+        -
+          handle: style
+          field:
+            type: button_group
+            display: Style
+            default: primary
+            width: 50
+            replicator_preview: false
+            options:
+              -
+                key: primary
+                value: Main
+              -
+                key: secondary
+                value: Quieter
+        -
+          handle: open_in_a_new_tab
+          field:
+            type: toggle
+            display: 'Open in a new tab'
+            instructions: 'Only for links to other websites.'
+            width: 50
+            replicator_preview: false

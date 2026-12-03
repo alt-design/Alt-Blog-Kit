@@ -1,0 +1,8 @@
+<figure class="col-body my-6 note:my-10">
+    <blockquote class="border-l-4 border-accent pl-6 note:pl-10">
+        <p class="font-display text-title text-balance">&ldquo;{{ quote | sanitize }}&rdquo;</p>
+    </blockquote>
+    {{ if attribution }}
+        <figcaption class="meta mt-4 pl-7 text-ink-muted note:pl-11">{{ attribution | sanitize }}</figcaption>
+    {{ /if }}
+</figure>

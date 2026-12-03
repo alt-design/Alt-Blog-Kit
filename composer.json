@@ -1,0 +1,9 @@
+{
+    "name": "alt-design/alt-blog-kit",
+    "extra": {
+        "statamic": {
+            "name": "Alt Blog Kit",
+            "description": "A designed, accessible blog for Statamic 6"
+        }
+    }
+}

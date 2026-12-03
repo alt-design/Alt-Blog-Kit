@@ -1,0 +1,10 @@
+<button
+    type="button"
+    @click="choose('{{ choice }}')"
+    :aria-pressed="choice === '{{ choice }}'"
+    aria-pressed="false"
+    class="grid size-8 cursor-pointer place-items-center rounded-full text-ink-muted transition-colors hover:text-ink aria-pressed:bg-ink aria-pressed:text-paper forced-colors:aria-pressed:outline-2 forced-colors:aria-pressed:outline-solid forced-colors:aria-pressed:outline-[Highlight]"
+>
+    {{ partial:components/icon :icon="icon" class="size-4" }}
+    <span class="sr-only">{{ label }}</span>
+</button>

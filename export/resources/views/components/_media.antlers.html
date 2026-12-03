@@ -1,0 +1,24 @@
+{{#
+    An image, a video file or a click-to-load YouTube or Vimeo video, from the media fieldset.
+
+    media_kind       image, video, youtube or none
+    media_image      the image asset, described by its own alt text
+    media_video      the video file asset
+    media_autoplay   true to play the video muted and looped, with its controls showing
+    media_embed      the YouTube or Vimeo address
+    media_sizes      the image's sizes attribute
+    media_eager      true for an image above the fold
+#}}
+{{ if media_kind == 'image' && media_image }}
+    {{ partial:components/picture :image="media_image" :sizes="media_sizes" :eager="media_eager" }}
+{{ elseif media_kind == 'video' && media_video }}
+    <video
+        src="{{ media_video:url }}"
+        controls
+        preload="metadata"
+        {{ if media_autoplay }}data-autoplay muted loop playsinline{{ /if }}
+        class="block aspect-(--aspect-image) w-full bg-ink object-cover"
+    ></video>
+{{ elseif media_kind == 'youtube' && media_embed }}
+    {{ partial:components/video-embed :embed_address="media_embed" embed_title="Video" }}
+{{ /if }}

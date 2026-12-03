@@ -1,0 +1,14 @@
+title: Asset
+fields:
+  -
+    handle: alt
+    field:
+      type: text
+      display: 'Describe the image for people who cannot see it'
+      instructions: 'Say what the image shows and why it matters, in a sentence. Leave out "image of" or "picture of". If the image is only decoration, leave this empty.'
+  -
+    handle: credit
+    field:
+      type: text
+      display: Credit
+      instructions: 'Optional. Who took or made the image, if they need crediting.'

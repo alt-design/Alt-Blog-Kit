@@ -1,0 +1,71 @@
+title: Newsletter
+tabs:
+  main:
+    display: Newsletter
+    sections:
+      -
+        display: 'Sign-up form'
+        instructions: 'The form sends sign-ups straight to your email provider, such as Mailchimp, Kit or Buttondown. Your provider gives you the details below when you create an embedded form.'
+        fields:
+          -
+            handle: enabled
+            field:
+              type: toggle
+              display: 'Show the sign-up form'
+              instructions: 'Turn it on once the details below are filled in.'
+          -
+            handle: action_url
+            field:
+              type: text
+              input_type: url
+              display: 'Form address'
+              instructions: 'The "action" address from your provider''s embedded form code.'
+              validate:
+                - 'required_if:enabled,true'
+                - url
+          -
+            handle: email_field_name
+            field:
+              type: text
+              display: 'Name of the email field'
+              instructions: 'From the same code. Mailchimp uses EMAIL, Kit uses email_address.'
+              default: email
+              width: 50
+          -
+            handle: hidden_fields
+            field:
+              type: grid
+              display: 'Hidden fields'
+              instructions: 'Optional. Any hidden fields in your provider''s code, such as a list ID.'
+              mode: table
+              add_row: 'Add a hidden field'
+              fields:
+                -
+                  handle: name
+                  field:
+                    type: text
+                    display: Name
+                -
+                  handle: value
+                  field:
+                    type: text
+                    display: Value
+      -
+        display: Wording
+        fields:
+          -
+            handle: heading
+            field:
+              type: text
+              display: Heading
+          -
+            handle: text
+            field:
+              type: textarea
+              display: 'A line about it'
+          -
+            handle: consent
+            field:
+              type: textarea
+              display: 'What you will do with their email address'
+              instructions: 'Shown under the form. Link to your privacy notice from your privacy page.'

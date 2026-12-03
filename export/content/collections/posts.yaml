@@ -1,0 +1,15 @@
+title: Posts
+icon: edit-pen
+date: true
+date_behavior:
+  past: public
+  future: private
+sort_by: date
+sort_dir: desc
+mount: 06b3969c-acb8-4b77-b3c8-c215dc4b237a
+route: '{mount}/{slug}'
+layout: layout
+template: posts/show
+taxonomies:
+  - categories
+  - tags

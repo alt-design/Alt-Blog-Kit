@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="{{ site:lang }}" data-palette="{{ (brand:colour_theme:value ?? 'ultramarine') | sanitize }}">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <script>
+            (() => {
+                document.documentElement.classList.add('js');
+                let choice = null;
+                try { choice = localStorage.getItem('theme'); } catch {}
+                if (choice === 'light' || choice === 'dark') {
+                    document.documentElement.dataset.theme = choice;
+                }
+            })();
+        </script>
+        {{ alt_seo:meta }}
+        {{ alt_blog:feed }}
+        {{ alt_blog:schema }}
+        {{ vite src="resources/css/site.css|resources/js/site.js" }}
+    </head>
+    <body class="flex min-h-dvh flex-col bg-paper text-ink antialiased">
+        <a href="#main" class="meta sr-only z-50 bg-ink px-4 py-3 text-paper focus:not-sr-only focus:fixed focus:top-3 focus:left-3">Skip to content</a>
+        {{ AltCookies:Toast overlay="false" }}
+        {{ partial:components/header }}
+        <main id="main" tabindex="-1" class="grow focus:outline-none">
+            {{ template_content }}
+        </main>
+        {{ partial:components/footer }}
+        {{ partial:components/search-dialog }}
+    </body>
+</html>

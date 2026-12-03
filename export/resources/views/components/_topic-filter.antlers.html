@@ -1,0 +1,12 @@
+{{ taxonomy:categories as="topics" }}
+    {{ unless no_results }}
+        <nav aria-label="Filter by topic" class="mt-8">
+            <ul class="flex flex-wrap gap-2 font-ui text-ui">
+                <li><a href="{{ blog_url }}" {{ if ! active_topic }}aria-current="page"{{ /if }} class="inline-flex min-h-11 items-center rounded-full border border-rule px-4 hover:border-ink aria-[current=page]:border-ink aria-[current=page]:bg-ink aria-[current=page]:text-paper">All</a></li>
+                {{ topics }}
+                    <li><a href="{{ url }}" {{ if slug == active_topic }}aria-current="page"{{ /if }} class="inline-flex min-h-11 items-center rounded-full border border-rule px-4 hover:border-ink aria-[current=page]:border-ink aria-[current=page]:bg-ink aria-[current=page]:text-paper">{{ title | sanitize }}</a></li>
+                {{ /topics }}
+            </ul>
+        </nav>
+    {{ /unless }}
+{{ /taxonomy:categories }}

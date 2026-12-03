@@ -1,0 +1,19 @@
+{{#
+    One post as a row, with its date and category in the margin.
+
+    with_image   true to show the featured image beside the text, for rhythm in a long list
+#}}
+<article class="note-grid group relative">
+    <div class="col-wide border-t border-rule" aria-hidden="true"></div>
+    <div class="col-margin meta flex flex-wrap gap-x-3 pt-7 text-ink-muted note:block note:pt-9">
+        {{ partial:components/post-meta }}
+    </div>
+    {{ if with_image && featured_image }}
+        <div class="col-body grid items-end gap-6 pt-4 pb-10 note:grid-cols-[3fr_2fr] note:gap-(--spacing-gutter) note:pt-9 note:pb-12">
+            {{ partial:components/picture :image="featured_image" is_decorative="true" is_small="true" sizes="(min-width: 56.25rem) 32rem, 100vw" }}
+            <div>{{ partial:components/post-row-text }}</div>
+        </div>
+    {{ else }}
+        <div class="col-text pt-2 pb-8 note:pt-8 note:pb-10">{{ partial:components/post-row-text }}</div>
+    {{ /if }}
+</article>

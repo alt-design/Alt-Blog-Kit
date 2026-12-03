@@ -1,0 +1,42 @@
+{{ if form }}
+    {{ selected_form = form:handle }}
+    <section class="my-12">
+        {{ partial:components/set-heading :heading_text="form_text" :heading_size="form_size" :heading_align="form_text_align" }}
+        <div class="note-grid">
+            <div class="col-text">
+                {{ nocache }}
+                {{ form:create :in="selected_form" attr:novalidate="true" class="space-y-6 font-ui text-ui" }}
+                    {{ if success }}
+                        <div role="status" class="border-l-4 border-accent pl-6 body-copy">
+                            {{ if success_message:wysiwyg }}
+                                {{ partial:components/rich-text :blocks="success_message:wysiwyg" }}
+                            {{ else }}
+                                <p>Thank you. Your message has been sent.</p>
+                            {{ /if }}
+                        </div>
+                    {{ else }}
+                        {{ if errors }}
+                            <div role="alert" class="border-l-4 border-ink pl-6">
+                                <h3 class="font-semibold">There is a problem with the form</h3>
+                                <ul class="mt-2 list-disc pl-5">
+                                    {{ fields }}
+                                        {{ if error }}<li><a href="#{{ selected_form }}-{{ handle }}" class="underline">{{ error | sanitize }}</a></li>{{ /if }}
+                                    {{ /fields }}
+                                </ul>
+                            </div>
+                        {{ /if }}
+                        {{ fields }}
+                            {{ partial:components/form-field }}
+                        {{ /fields }}
+                        <div class="hidden" aria-hidden="true">
+                            <label for="{{ selected_form }}-{{ honeypot }}">Leave this empty</label>
+                            <input id="{{ selected_form }}-{{ honeypot }}" type="text" name="{{ honeypot }}" tabindex="-1" autocomplete="off">
+                        </div>
+                        <button class="min-h-11 cursor-pointer rounded-(--radius-control) bg-accent px-6 py-3 font-semibold text-on-accent hover:underline">Send</button>
+                    {{ /if }}
+                {{ /form:create }}
+                {{ /nocache }}
+            </div>
+        </div>
+    </section>
+{{ /if }}

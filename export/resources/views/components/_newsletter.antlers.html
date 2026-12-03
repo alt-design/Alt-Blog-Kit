@@ -1,0 +1,42 @@
+{{#
+    The sign-up form from the Newsletter global. It posts straight to the provider and shows
+    nothing until the form is switched on and has an address to post to.
+
+    newsletter_heading   overrides the global's heading
+    newsletter_text      overrides the global's line about it
+#}}
+{{ if newsletter:enabled && newsletter:action_url }}
+    {{ form_number = {increment:newsletter_form} }}
+    <section aria-labelledby="newsletter-title-{{ form_number }}" class="note-grid my-(--spacing-section)">
+        <div class="col-wide grid gap-8 bg-accent px-6 py-10 text-on-accent note:grid-cols-[var(--width-margin)_1fr] note:gap-(--spacing-gutter) note:px-12 note:py-16">
+            <p class="meta font-semibold">Newsletter</p>
+            <div>
+                <h2 id="newsletter-title-{{ form_number }}" class="font-display text-title text-balance">{{ (newsletter_heading ?? newsletter:heading ?? 'Get new posts by email') | sanitize }}</h2>
+                {{ if newsletter_text || newsletter:text }}
+                    <p class="mt-4 max-w-[32rem] font-ui text-ui">{{ (newsletter_text ?? newsletter:text) | sanitize }}</p>
+                {{ /if }}
+                <form action="{{ newsletter:action_url | sanitize }}" method="post" class="mt-8 flex max-w-[34rem] flex-col gap-3 sm:flex-row sm:items-end">
+                    {{ newsletter:hidden_fields }}
+                        <input type="hidden" name="{{ name | sanitize }}" value="{{ value | sanitize }}">
+                    {{ /newsletter:hidden_fields }}
+                    <div class="grow">
+                        <label for="newsletter-email-{{ form_number }}" class="meta mb-1 block font-semibold">Email address</label>
+                        <input
+                            id="newsletter-email-{{ form_number }}"
+                            name="{{ (newsletter:email_field_name ?? 'email') | sanitize }}"
+                            type="email"
+                            autocomplete="email"
+                            required
+                            {{ if newsletter:consent }}aria-describedby="newsletter-consent-{{ form_number }}"{{ /if }}
+                            class="w-full rounded-none border-0 border-b-2 border-on-accent bg-transparent px-0 py-2 font-ui text-ui text-on-accent focus-visible:outline-3 focus-visible:outline-offset-4 focus-visible:outline-on-accent focus-visible:outline-solid"
+                        >
+                    </div>
+                    <button class="min-h-11 cursor-pointer rounded-(--radius-control) bg-on-accent px-6 py-3 font-ui text-ui font-semibold text-accent focus-visible:outline-on-accent">Sign up</button>
+                </form>
+                {{ if newsletter:consent }}
+                    <p id="newsletter-consent-{{ form_number }}" class="meta mt-4 max-w-[34rem]">{{ newsletter:consent | sanitize }}</p>
+                {{ /if }}
+            </div>
+        </div>
+    </section>
+{{ /if }}

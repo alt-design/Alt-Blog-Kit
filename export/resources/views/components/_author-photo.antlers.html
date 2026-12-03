@@ -1,0 +1,18 @@
+{{#
+    An author's photo, or their initials on the accent colour when there is none.
+
+    photo_size   size classes, size-14 by default
+#}}
+{{ if photo }}
+    <img
+        src="{{ glide :src="photo" preset="portrait" }}"
+        alt=""
+        width="320"
+        height="320"
+        loading="lazy"
+        decoding="async"
+        class="{{ photo_size ?? 'size-14' }} shrink-0 rounded-full object-cover"
+    >
+{{ else }}
+    <span class="grid {{ photo_size ?? 'size-14' }} shrink-0 place-items-center rounded-full bg-accent font-ui font-semibold text-on-accent" aria-hidden="true">{{ title | explode(' ') | first | substr(0, 1) }}{{ title | explode(' ') | last | substr(0, 1) }}</span>
+{{ /if }}

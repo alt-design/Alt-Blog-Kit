@@ -1,0 +1,39 @@
+tabs:
+  main:
+    display: Main
+    sections:
+      -
+        fields:
+          -
+            handle: name
+            field:
+              type: text
+              display: Name
+              autocomplete: name
+              validate:
+                - required
+          -
+            handle: email_address
+            field:
+              type: text
+              input_type: email
+              display: 'Email address'
+              autocomplete: email
+              validate:
+                - required
+                - email
+          -
+            handle: phone_number
+            field:
+              type: text
+              input_type: tel
+              display: 'Phone number'
+              instructions: 'Optional.'
+              autocomplete: tel
+          -
+            handle: your_message
+            field:
+              type: textarea
+              display: 'Your message'
+              validate:
+                - required

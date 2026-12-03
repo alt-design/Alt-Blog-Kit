@@ -1,0 +1,79 @@
+export_paths:
+  - app/Listeners
+  - app/Search
+  - app/Support
+  - app/Tags
+  - config/statamic/assets.php
+  - config/statamic/cp.php
+  - config/statamic/search.php
+  - config/statamic/static_caching.php
+  - content/assets/assets.yaml
+  - content/collections/authors.yaml
+  - content/collections/pages
+  - content/collections/pages.yaml
+  - content/collections/posts.yaml
+  - content/globals
+  - content/navigation
+  - content/taxonomies/categories.yaml
+  - content/taxonomies/tags.yaml
+  - content/trees
+  - lang/en/messages.php
+  - package.json
+  - resources/blueprints
+  - resources/css/site.css
+  - resources/css/theme.css
+  - resources/fieldsets
+  - resources/forms
+  - resources/js/autoplay.js
+  - resources/js/embeds.js
+  - resources/js/site.js
+  - resources/js/table-of-contents.js
+  - resources/preferences.yaml
+  - resources/sites.yaml
+  - resources/users
+  - resources/views
+  - routes/web.php
+  - vite.config.js
+dependencies:
+  alt-design/alt-blog: ^1.0
+  alt-design/alt-cookies: ^1.2
+  alt-design/alt-redirect: ^1.10
+  alt-design/alt-seo: ^1.2
+  alt-design/alt-sitemap: ^1.3
+modules:
+  demo_content:
+    prompt: 'Install the demo content: a sample publication with posts, authors, categories and tags?'
+    export_paths:
+      - content/collections/authors
+      - content/collections/posts
+      - content/taxonomies/categories
+      - content/taxonomies/tags
+      - public/assets/demo
+  akismet:
+    prompt: 'Install Alt Akismet, which checks form submissions for spam? It needs an Akismet API key.'
+    dependencies:
+      alt-design/alt-akismet: ^2.2
+  riffraff:
+    prompt: 'Install RiffRaff, which holds spam form submissions for review? It needs a RiffRaff account.'
+    dependencies:
+      alt-design/alt-riffraff: ^1.6
+  inbound:
+    prompt: 'Install Alt Inbound, for blocking or allowing visitors by IP address?'
+    dependencies:
+      alt-design/alt-inbound: ^2.1
+  admin_bar:
+    prompt: 'Install Alt Admin Bar, a toolbar on the front end for signed-in super users?'
+    dependencies:
+      alt-design/alt-admin-bar: ^2.0.1
+  google_2fa:
+    prompt: 'Install Alt Google 2FA, for two-factor sign in to the control panel?'
+    dependencies:
+      alt-design/alt-google-2fa: ^1.2
+  password_protect:
+    prompt: 'Install Alt Password Protect, for putting a password on individual pages?'
+    dependencies:
+      alt-design/alt-password-protect: ^1.5
+  live_editor:
+    prompt: 'Install Alt Live Editor, for editing content by clicking it in Live Preview?'
+    dependencies:
+      alt-design/alt-live-editor: ^1.0

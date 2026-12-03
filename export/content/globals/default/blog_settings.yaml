@@ -1,0 +1,4 @@
+posts_per_page: 12
+show_reading_time: true
+related_count: 3
+tag_index_threshold: 3

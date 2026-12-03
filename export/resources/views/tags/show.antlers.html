@@ -1,0 +1,17 @@
+{{ collection:posts taxonomy:tags="{slug}" paginate="{blog_settings:posts_per_page ?? 12}" as="posts" }}
+    <header class="note-grid pt-10 pb-10 note:pt-16 note:pb-14">
+        <div class="col-margin meta text-ink-muted note:pt-4">
+            <p>Tag</p>
+            <p>{{ paginate:total_items }} {{ paginate:total_items == 1 ? 'post' : 'posts' }}</p>
+        </div>
+        <div class="col-body">
+            <h1 class="font-display text-display text-balance">{{ title | sanitize }}</h1>
+        </div>
+    </header>
+
+    {{ if no_results }}
+        {{ partial:components/no-posts empty_heading="Nothing with this tag yet." empty_text="Posts tagged with it will be listed here, newest first." }}
+    {{ else }}
+        {{ partial:components/post-list list_label="Tagged {title}" }}
+    {{ /if }}
+{{ /collection:posts }}

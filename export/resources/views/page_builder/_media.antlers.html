@@ -1,0 +1,14 @@
+{{ if media_type && media_type != 'none' }}
+    <div class="note-grid my-12">
+        <div class="{{ fill_container ? 'col-full' : 'col-body' }}">
+            {{ partial:components/media
+                :media_kind="media_type"
+                :media_image="image"
+                :media_video="video_upload"
+                :media_autoplay="autoplay"
+                :media_embed="youtube_embed"
+                :media_sizes="fill_container ? '100vw' : '(min-width: 56.25rem) 54rem, 100vw'"
+            }}
+        </div>
+    </div>
+{{ /if }}

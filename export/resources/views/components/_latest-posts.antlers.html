@@ -1,0 +1,15 @@
+{{#
+    The three newest posts, for a page where someone has not found what they came for.
+
+    section_class   spacing above the section
+#}}
+{{ collection:posts limit="3" as="latest" }}
+    {{ unless no_results }}
+        <section aria-labelledby="latest-title" class="{{ section_class }}">
+            {{ partial:components/section-label label_id="latest-title" label_text="Latest posts" }}
+            {{ latest }}
+                {{ partial:components/post-row }}
+            {{ /latest }}
+        </section>
+    {{ /unless }}
+{{ /collection:posts }}

@@ -1,0 +1,12 @@
+<a href="{{ link to='/' }}" class="font-display inline-flex min-h-11 min-w-0 items-center text-[1.75rem] leading-none note:whitespace-nowrap">
+    {{ if brand:logo }}
+        {{ brand:logo }}
+            <img src="{{ url }}" alt="{{ site:name | sanitize }}" width="{{ width }}" height="{{ height }}" class="h-10 w-auto {{ if brand:logo_dark }}dark:hidden{{ /if }}">
+        {{ /brand:logo }}
+        {{ brand:logo_dark }}
+            <img src="{{ url }}" alt="{{ site:name | sanitize }}" width="{{ width }}" height="{{ height }}" class="hidden h-10 w-auto dark:block">
+        {{ /brand:logo_dark }}
+    {{ else }}
+        {{ site:name | sanitize }}
+    {{ /if }}
+</a>

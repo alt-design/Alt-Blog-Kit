@@ -1,0 +1,18 @@
+<dialog
+    x-data="searchDialog"
+    @open-search.window="show"
+    @click.self="$el.close()"
+    aria-labelledby="search-dialog-title"
+    class="m-0 mx-auto mt-[12vh] w-[min(40rem,calc(100%-2rem))] max-w-none border border-rule bg-paper p-0 text-ink shadow-2xl backdrop:bg-paper/85 backdrop:backdrop-blur-sm"
+>
+    <div class="p-6 note:p-8">
+        <div class="flex items-center justify-between gap-4">
+            <h2 id="search-dialog-title" class="meta font-semibold">Search posts</h2>
+            <button type="button" @click="$el.closest('dialog').close()" class="grid size-11 cursor-pointer place-items-center text-ink-muted hover:text-ink">
+                {{ partial:components/icon icon="close" class="size-5" }}
+                <span class="sr-only">Close search</span>
+            </button>
+        </div>
+        {{ partial:components/search-form input_id="search-dialog-q" placeholder_text="What are you looking for?" in_dialog="true" form_class="mt-4" }}
+    </div>
+</dialog>

@@ -1,0 +1,24 @@
+{{#
+    A YouTube or Vimeo video that loads only when the reader presses play.
+
+    embed_address   the video's address
+    embed_title     what the video is, read out and shown before it loads
+#}}
+{{ if embed_address | is_embeddable }}
+    <div class="relative aspect-video bg-ink">
+        <a
+            href="{{ embed_address | sanitize }}"
+            data-embed="{{ embed_address | embed_url | sanitize }}"
+            data-embed-title="{{ embed_title | sanitize }}"
+            class="group absolute inset-0 flex flex-col items-start justify-end gap-4 p-6 text-paper note:p-10"
+        >
+            <span class="grid size-16 place-items-center rounded-full bg-accent text-on-accent transition-transform group-hover:scale-105">
+                {{ partial:components/icon icon="play" class="size-7" }}
+            </span>
+            <span class="font-display text-heading text-balance">
+                <span class="sr-only">Play video: </span>{{ embed_title | sanitize }}
+            </span>
+            <span class="meta">The video loads from {{ (embed_address | contains('vimeo')) ? 'Vimeo' : 'YouTube' }} when you press play.</span>
+        </a>
+    </div>
+{{ /if }}

@@ -1,0 +1,33 @@
+{{#
+    The local search driver throws on an index with nothing in it, so search only runs once a post is published.
+#}}
+<header class="note-grid pt-10 pb-10 note:pt-16">
+    <p class="col-margin meta text-ink-muted note:pt-4">Search</p>
+    <div class="col-body">
+        <h1 class="font-display text-display">Search</h1>
+        {{ partial:components/search-form input_id="search-q" form_class="mt-8 max-w-[40rem]" }}
+    </div>
+</header>
+
+{{ if ! get:q }}
+    {{ partial:components/browse-topics }}
+{{ elseif {collection:count in="posts"} == 0 }}
+    {{ partial:components/no-search-results }}
+{{ else }}
+    {{ search:results index="posts" paginate="{blog_settings:posts_per_page ?? 12}" as="results" }}
+        {{ if no_results }}
+            {{ partial:components/no-search-results }}
+        {{ else }}
+            <section aria-labelledby="results-title">
+                <h2 id="results-title" class="sr-only">Results</h2>
+                <div class="note-grid">
+                    <p class="col-margin meta mb-2 text-ink-muted" role="status">{{ paginate:total_items }} {{ paginate:total_items == 1 ? 'result' : 'results' }} for &ldquo;{{ get:q | sanitize }}&rdquo;</p>
+                </div>
+                {{ results }}
+                    {{ partial:components/post-row }}
+                {{ /results }}
+            </section>
+            {{ partial:components/pagination }}
+        {{ /if }}
+    {{ /search:results }}
+{{ /if }}

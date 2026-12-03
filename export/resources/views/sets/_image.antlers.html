@@ -1,0 +1,6 @@
+<figure class="{{ if size == 'full' }}col-full{{ elseif size == 'wide' }}col-body{{ else }}col-text{{ /if }} my-4">
+    {{ partial:components/picture :image="image" :alt_text="alt" :is_decorative="decorative" :sizes="size == 'full' ? '100vw' : (size == 'wide' ? '(min-width: 56.25rem) 54rem, 100vw' : '(min-width: 56.25rem) 40rem, 100vw')" }}
+    {{ if caption }}
+        <figcaption class="meta mt-3 text-ink-muted {{ size == 'full' ? 'px-(--spacing-page)' : '' }}">{{ caption | sanitize }}</figcaption>
+    {{ /if }}
+</figure>

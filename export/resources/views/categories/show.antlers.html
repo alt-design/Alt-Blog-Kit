@@ -1,0 +1,21 @@
+{{ collection:posts taxonomy:categories="{slug}" paginate="{blog_settings:posts_per_page ?? 12}" as="posts" }}
+    <header class="note-grid pt-10 pb-10 note:pt-16 note:pb-14">
+        <div class="col-margin meta text-ink-muted note:pt-4">
+            <p>Topic</p>
+            <p>{{ paginate:total_items }} {{ paginate:total_items == 1 ? 'post' : 'posts' }}</p>
+        </div>
+        <div class="col-body">
+            <h1 class="font-display text-display text-balance">{{ title | sanitize }}</h1>
+            {{ if description }}
+                <p class="mt-6 max-w-[36rem] text-standfirst">{{ description | sanitize }}</p>
+            {{ /if }}
+            {{ partial:components/topic-filter :active_topic="slug" }}
+        </div>
+    </header>
+
+    {{ if no_results }}
+        {{ partial:components/no-posts empty_heading="Nothing in this topic yet." empty_text="Posts filed under this topic will be listed here, newest first." }}
+    {{ else }}
+        {{ partial:components/post-list list_label="Posts in {title}" with_images="true" }}
+    {{ /if }}
+{{ /collection:posts }}

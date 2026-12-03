@@ -1,0 +1,56 @@
+<footer class="note-grid mt-(--spacing-section) border-t border-rule pt-12 pb-16">
+    <div class="col-margin mb-10">
+        {{ partial:components/brand }}
+    </div>
+    <div class="col-body grid gap-10 note:grid-cols-[3fr_2fr]">
+        <div>
+            {{ if brand:site_description }}
+                <p class="font-display text-heading text-balance">{{ brand:site_description | sanitize }}</p>
+            {{ /if }}
+            {{ if contact_details:telephone || contact_details:email }}
+                <ul class="mt-6 space-y-1 font-ui text-ui">
+                    {{ if contact_details:telephone }}
+                        <li><a href="tel:{{ contact_details:telephone | replace(' ', '') | sanitize }}" class="inline-flex min-h-6 items-center hover:underline">{{ contact_details:telephone | sanitize }}</a></li>
+                    {{ /if }}
+                    {{ if contact_details:email }}
+                        <li><a href="mailto:{{ contact_details:email | sanitize }}" class="inline-flex min-h-6 items-center hover:underline">{{ contact_details:email | sanitize }}</a></li>
+                    {{ /if }}
+                </ul>
+            {{ /if }}
+        </div>
+        <div class="grid grid-cols-2 gap-8 font-ui text-ui">
+            {{ taxonomy:categories as="topics" }}
+                {{ unless no_results }}
+                    <nav aria-label="Topics">
+                        <h2 class="meta mb-3 text-ink-muted">Topics</h2>
+                        <ul class="space-y-2">
+                            {{ topics }}
+                                <li><a href="{{ url }}" class="inline-flex min-h-6 items-center hover:underline">{{ title | sanitize }}</a></li>
+                            {{ /topics }}
+                        </ul>
+                    </nav>
+                {{ /unless }}
+            {{ /taxonomy:categories }}
+            <nav aria-label="About this site">
+                <h2 class="meta mb-3 text-ink-muted">This site</h2>
+                <ul class="space-y-2">
+                    {{ nav:footer max_depth="1" }}
+                        <li><a href="{{ url }}" class="inline-flex min-h-6 items-center hover:underline">{{ title | sanitize }}</a></li>
+                    {{ /nav:footer }}
+                    <li>
+                        <a href="/feed" class="inline-flex min-h-6 items-center gap-1.5 hover:underline">
+                            {{ partial:components/icon icon="feed" class="size-4" }}RSS feed
+                        </a>
+                    </li>
+                    <li>
+                        <button type="button" onclick="{{ AltCookies:reset }}" class="inline-flex min-h-6 cursor-pointer items-center hover:underline">Cookie preferences</button>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </div>
+    <div class="col-wide meta mt-14 flex flex-wrap items-center justify-between gap-4 border-t border-rule pt-6 text-ink-muted">
+        <p>&copy; {{ now format="Y" }} {{ site:name | sanitize }}</p>
+        {{ partial:components/theme-toggle }}
+    </div>
+</footer>

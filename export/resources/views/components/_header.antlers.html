@@ -1,0 +1,47 @@
+<header
+    x-data="menu"
+    @keydown.escape="close(true)"
+    class="note-grid border-b border-rule"
+>
+    <div class="col-margin flex flex-wrap items-center justify-between gap-x-4 gap-y-2 py-5">
+        {{ partial:components/brand }}
+        <button
+            type="button"
+            x-ref="toggle"
+            @click="toggle"
+            :aria-expanded="open"
+            aria-expanded="false"
+            aria-controls="site-menu"
+            class="meta hidden min-h-11 cursor-pointer items-center gap-2 px-2 max-note:js:inline-flex"
+        >
+            <span x-show="! open">{{ partial:components/icon icon="menu" class="size-5" }}</span>
+            <span x-show="open" x-cloak>{{ partial:components/icon icon="close" class="size-5" }}</span>
+            <span>Menu</span>
+        </button>
+    </div>
+    <div
+        id="site-menu"
+        x-ref="menu"
+        :data-open="open"
+        class="col-body flex flex-col gap-6 pb-8 max-note:js-closed:hidden note:flex-row note:items-center note:justify-end note:gap-8 note:pb-0"
+    >
+        <nav aria-label="Main">
+            <ul class="flex flex-col gap-4 font-ui text-ui note:flex-row note:gap-7">
+                {{ nav:main max_depth="1" }}
+                    {{ partial:components/nav-link }}
+                {{ /nav:main }}
+            </ul>
+        </nav>
+        <div class="flex items-center gap-5 border-t border-rule pt-6 note:border-0 note:pt-0">
+            <a
+                href="/search"
+                @click.prevent="$dispatch('open-search')"
+                class="inline-flex min-h-11 items-center gap-2 font-ui text-ui hover:underline"
+            >
+                {{ partial:components/icon icon="search" class="size-[1.1rem]" }}
+                <span>Search</span>
+            </a>
+            {{ partial:components/theme-toggle }}
+        </div>
+    </div>
+</header>

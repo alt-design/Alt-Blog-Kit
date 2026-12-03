@@ -1,0 +1,23 @@
+{{#
+    A Bard field from the wysiwyg fieldset, with its button and media sets.
+
+    blocks   the Bard field
+#}}
+{{ blocks }}
+    {{ if type == 'text' }}
+        {{ text }}
+    {{ elseif type == 'button' }}
+        <p>{{ partial:components/button-link :btn="button" }}</p>
+    {{ elseif type == 'media' }}
+        <div class="my-8">
+            {{ partial:components/media
+                :media_kind="media_type"
+                :media_image="image"
+                :media_video="video_upload"
+                :media_autoplay="autoplay"
+                :media_embed="youtube_embed"
+                media_sizes="(min-width: 56.25rem) 40rem, 100vw"
+            }}
+        </div>
+    {{ /if }}
+{{ /blocks }}

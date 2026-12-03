@@ -1,0 +1,13 @@
+<section class="note-grid pt-10 pb-12 note:pt-16">
+    <div class="col-margin meta text-ink-muted note:pt-4">
+        <p>Error 404</p>
+    </div>
+    <div class="col-body">
+        <p class="font-display text-numeral text-accent-text" aria-hidden="true">404</p>
+        <h1 class="mt-6 font-display text-title text-balance">This page is not here.</h1>
+        <p class="mt-6 max-w-[36rem] text-standfirst">It may have moved, or the link may have a typing mistake in it. Try a search, or start again from the <a href="{{ link to='/' }}" class="text-accent-text underline">home page</a>.</p>
+        {{ partial:components/search-form input_id="not-found-q" form_class="mt-8 max-w-[40rem]" }}
+    </div>
+</section>
+
+{{ partial:components/latest-posts }}

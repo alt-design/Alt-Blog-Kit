@@ -1,0 +1,67 @@
+title: 'Contact details'
+tabs:
+  main:
+    display: 'Contact details'
+    sections:
+      -
+        instructions: 'Shown in the footer and on the contact page. Leave anything empty that you do not want shown.'
+        fields:
+          -
+            handle: telephone
+            field:
+              type: text
+              input_type: tel
+              display: 'Phone number'
+              width: 50
+          -
+            handle: email
+            field:
+              type: text
+              input_type: email
+              display: 'Email address'
+              width: 50
+          -
+            handle: address
+            field:
+              type: textarea
+              display: Address
+              instructions: 'Put each line on its own line.'
+      -
+        display: 'Social media'
+        instructions: 'Paste the full web address of each profile.'
+        fields:
+          -
+            handle: facebook
+            field:
+              type: text
+              input_type: url
+              display: Facebook
+              width: 50
+          -
+            handle: instagram
+            field:
+              type: text
+              input_type: url
+              display: Instagram
+              width: 50
+          -
+            handle: linkedin
+            field:
+              type: text
+              input_type: url
+              display: LinkedIn
+              width: 50
+          -
+            handle: bluesky
+            field:
+              type: text
+              input_type: url
+              display: Bluesky
+              width: 50
+          -
+            handle: x
+            field:
+              type: text
+              input_type: url
+              display: X
+              width: 50

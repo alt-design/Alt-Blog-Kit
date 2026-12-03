@@ -1,0 +1,5 @@
+{{ if page == paginate:current_page }}
+    <li><a href="{{ url }}" aria-current="page" class="grid size-10 place-items-center rounded-full bg-ink text-paper forced-colors:border-2"><span class="sr-only">Page </span>{{ page }}</a></li>
+{{ else }}
+    <li><a href="{{ url }}" class="grid size-10 place-items-center rounded-full hover:bg-surface"><span class="sr-only">Page </span>{{ page }}</a></li>
+{{ /if }}

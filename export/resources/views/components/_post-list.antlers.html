@@ -1,0 +1,15 @@
+{{#
+    The rows of a paginated list of posts under a margin label, then the page links.
+    Reads `posts` from {{ collection:posts paginate="…" as="posts" }}.
+
+    list_label    the label above the rows
+    skip_first    true when the first post is already shown above as the lead
+    with_images   true to give every fourth row its image
+#}}
+<section aria-labelledby="posts-title">
+    {{ partial:components/section-label label_id="posts-title" :label_text="list_label" }}
+    {{ posts offset="{skip_first ? 1 : 0}" }}
+        {{ partial:components/post-row :with_image="with_images && count % 4 == 0" }}
+    {{ /posts }}
+</section>
+{{ partial:components/pagination }}

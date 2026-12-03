@@ -1,0 +1,18 @@
+{{ taxonomy:categories as="topics" }}
+    {{ unless no_results }}
+        <section class="note-grid" aria-labelledby="browse-title">
+            <div class="col-wide border-t border-rule" aria-hidden="true"></div>
+            <h2 id="browse-title" class="col-margin meta pt-8 font-semibold">Or browse by topic</h2>
+            <ul class="col-text grid gap-x-8 pt-4 note:grid-cols-2 note:pt-8">
+                {{ topics }}
+                    <li class="border-b border-rule">
+                        <a href="{{ url }}" class="flex items-baseline justify-between gap-4 py-4 hover:underline">
+                            <span class="font-display text-heading">{{ title | sanitize }}</span>
+                            <span class="meta text-ink-muted">{{ entries_count }} {{ entries_count == 1 ? 'post' : 'posts' }}</span>
+                        </a>
+                    </li>
+                {{ /topics }}
+            </ul>
+        </section>
+    {{ /unless }}
+{{ /taxonomy:categories }}

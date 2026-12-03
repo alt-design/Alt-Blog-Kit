@@ -1,0 +1,6 @@
+{{ if (page_builder | first):type != 'header' }}
+    <header class="note-grid pt-10 pb-4 note:pt-16">
+        <h1 class="col-body font-display text-display text-balance">{{ title | sanitize }}</h1>
+    </header>
+{{ /if }}
+{{ partial:components/page-builder }}

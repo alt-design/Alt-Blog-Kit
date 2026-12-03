@@ -1,0 +1,67 @@
+title: Media
+fields:
+  -
+    handle: media_type
+    field:
+      type: button_group
+      display: 'What to show'
+      default: image
+      replicator_preview: false
+      options:
+        -
+          key: image
+          value: Image
+        -
+          key: video
+          value: 'Video file'
+        -
+          key: youtube
+          value: 'YouTube or Vimeo'
+        -
+          key: none
+          value: Nothing
+  -
+    handle: image
+    field:
+      type: assets
+      display: Image
+      container: assets
+      max_files: 1
+      mode: grid
+      instructions: 'Its description for screen readers comes from the image itself, in Assets.'
+      if:
+        media_type: 'equals image'
+  -
+    handle: video_upload
+    field:
+      type: assets
+      display: 'Video file'
+      container: assets
+      max_files: 1
+      instructions: 'An MP4 file. Keep it short and small, or use YouTube or Vimeo instead.'
+      if:
+        media_type: 'equals video'
+  -
+    handle: autoplay
+    field:
+      type: toggle
+      display: 'Play on its own, without sound'
+      instructions: 'Readers can still pause it.'
+      replicator_preview: false
+      if:
+        media_type: 'equals video'
+  -
+    handle: youtube_embed
+    field:
+      type: video
+      display: 'Link to the video'
+      instructions: 'Paste the address of the video from YouTube or Vimeo. It loads when the reader clicks play.'
+      if:
+        media_type: 'equals youtube'
+  -
+    handle: fill_container
+    field:
+      type: toggle
+      display: 'Full width'
+      instructions: 'Shows it edge to edge instead of at text width.'
+      replicator_preview: false

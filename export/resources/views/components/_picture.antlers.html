@@ -1,0 +1,32 @@
+{{#
+    An image cropped to the design's 3:2 ratio around its focal point.
+
+    image           the asset (required)
+    alt_text        overrides the asset's own description
+    is_decorative   true for an image that adds nothing, so screen readers skip it
+    sizes           the sizes attribute, defaults to the full viewport width
+    is_small        true for an image no wider than half the page, which never needs the two largest sizes
+    eager           true for the main image above the fold
+#}}
+{{ if image }}
+    <div class="image-treatment aspect-(--aspect-image)">
+        <picture>
+            {{ if image:extension != 'svg' }}
+                <source
+                    type="image/webp"
+                    sizes="{{ sizes ?? '100vw' }}"
+                    srcset="{{ glide :src="image" preset="card" fm="webp" }} 720w, {{ glide :src="image" preset="wide" fm="webp" }} 1200w{{ unless is_small }}, {{ glide :src="image" preset="hero" fm="webp" }} 1600w, {{ glide :src="image" preset="full" fm="webp" }} 2400w{{ /unless }}"
+                >
+            {{ /if }}
+            <img
+                src="{{ image:extension == 'svg' ? image:url : {glide :src="image" preset="wide"} }}"
+                alt="{{ if ! is_decorative }}{{ (alt_text ?? image:alt ?? '') | sanitize }}{{ /if }}"
+                width="1200"
+                height="800"
+                class="block size-full object-cover"
+                {{ if eager }}fetchpriority="high"{{ else }}loading="lazy"{{ /if }}
+                decoding="async"
+            >
+        </picture>
+    </div>
+{{ /if }}

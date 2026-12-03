@@ -1,0 +1,17 @@
+{{#
+    What a list of posts shows before anything is published, so a fresh site still looks finished.
+
+    empty_heading   the headline, "The first post will appear here." by default
+    empty_text      the line under it
+#}}
+<section class="note-grid py-(--spacing-section)">
+    <div class="col-margin meta text-ink-muted">
+        <p>Nothing published yet</p>
+    </div>
+    <div class="col-body">
+        <p class="font-display text-numeral text-accent-text" aria-hidden="true">00</p>
+        <h2 class="mt-6 font-display text-title text-balance">{{ (empty_heading ?? 'The first post will appear here.') | sanitize }}</h2>
+        <p class="mt-6 max-w-[36rem] text-standfirst">{{ (empty_text ?? 'Once a post is published, the newest one leads this page and the rest follow underneath.') | sanitize }}</p>
+        <p class="meta mt-6 text-ink-muted">Site owners: sign in to the control panel and choose <span class="font-semibold text-ink">Write a post</span>.</p>
+    </div>
+</section>

@@ -1,0 +1,40 @@
+title: Heading
+fields:
+  -
+    handle: text
+    field:
+      type: text
+      display: Heading
+  -
+    handle: size
+    field:
+      type: button_group
+      display: Size
+      default: md
+      width: 50
+      replicator_preview: false
+      options:
+        -
+          key: sm
+          value: Small
+        -
+          key: md
+          value: Medium
+        -
+          key: lg
+          value: Large
+  -
+    handle: text_align
+    field:
+      type: button_group
+      display: 'Line up'
+      default: left
+      width: 50
+      replicator_preview: false
+      options:
+        -
+          key: left
+          value: Left
+        -
+          key: center
+          value: Centre

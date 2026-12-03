@@ -1,0 +1,32 @@
+<header class="note-grid pt-10 pb-10 note:pt-16 note:pb-14">
+    <div class="col-margin note:pt-4">
+        {{ partial:components/author-photo photo_size="size-24 note:size-32" }}
+    </div>
+    <div class="col-body mt-6 note:mt-0">
+        <h1 class="font-display text-display text-balance">{{ title | sanitize }}</h1>
+        {{ if role }}
+            <p class="meta mt-4 text-ink-muted">{{ role | sanitize }}</p>
+        {{ /if }}
+        {{ if bio }}
+            <div class="body-copy mt-6 max-w-(--width-measure)">{{ bio }}</div>
+        {{ /if }}
+        {{ if links:website || links:linkedin || links:bluesky || links:mastodon || links:x }}
+            <ul class="mt-6 flex flex-wrap gap-x-6 gap-y-2 font-ui text-ui">
+                {{ if links:website }}<li><a href="{{ links:website | sanitize }}" class="inline-flex min-h-6 items-center text-accent-text underline">Website</a></li>{{ /if }}
+                {{ if links:linkedin }}<li><a href="{{ links:linkedin | sanitize }}" class="inline-flex min-h-6 items-center text-accent-text underline">LinkedIn</a></li>{{ /if }}
+                {{ if links:bluesky }}<li><a href="{{ links:bluesky | sanitize }}" class="inline-flex min-h-6 items-center text-accent-text underline">Bluesky</a></li>{{ /if }}
+                {{ if links:mastodon }}<li><a href="{{ links:mastodon | sanitize }}" rel="me" class="inline-flex min-h-6 items-center text-accent-text underline">Mastodon</a></li>{{ /if }}
+                {{ if links:x }}<li><a href="{{ links:x | sanitize }}" class="inline-flex min-h-6 items-center text-accent-text underline">X</a></li>{{ /if }}
+            </ul>
+        {{ /if }}
+    </div>
+</header>
+
+{{ author_name = title }}
+{{ collection:posts authors:contains="{id}" paginate="{blog_settings:posts_per_page ?? 12}" as="posts" }}
+    {{ if no_results }}
+        {{ partial:components/no-posts :empty_heading="'Nothing from ' + author_name + ' yet.'" empty_text="Their posts will be listed here, newest first." }}
+    {{ else }}
+        {{ partial:components/post-list list_label="Posts by {author_name}" }}
+    {{ /if }}
+{{ /collection:posts }}
