@@ -66,38 +66,10 @@ return [
     */
 
     'widgets' => [
-        [
-            'type' => 'template',
-            'template' => '_cp.welcome',
-            'width' => 100,
-        ],
-        [
-            'type' => 'template',
-            'template' => '_cp.posts',
-            'title' => 'Drafts',
-            'status' => 'draft',
-            'sort' => 'updated_at',
-            'empty' => 'No drafts. Posts you save without publishing appear here.',
-            'width' => 50,
-        ],
-        [
-            'type' => 'template',
-            'template' => '_cp.posts',
-            'title' => 'Scheduled',
-            'status' => 'scheduled',
-            'direction' => 'asc',
-            'icon' => 'calendar',
-            'empty' => 'Nothing scheduled. Set a future publish date to schedule a post.',
-            'width' => 50,
-        ],
-        [
-            'type' => 'template',
-            'template' => '_cp.posts',
-            'title' => 'Recently published',
-            'status' => 'published',
-            'empty' => 'Nothing published yet.',
-            'width' => 100,
-        ],
+        ['type' => 'blog_welcome', 'width' => 100],
+        ['type' => 'blog_posts', 'status' => 'draft', 'width' => 50],
+        ['type' => 'blog_posts', 'status' => 'scheduled', 'width' => 50],
+        ['type' => 'blog_posts', 'status' => 'published', 'width' => 100],
     ],
 
     /*
